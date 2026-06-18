@@ -3,9 +3,47 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Rock🪨 Paper📜 Scissors✂️</title>
+    <link rel="stylesheet" href="style.css" />
+    <title>Document</title>
   </head>
   <body>
-    <script defer src="./script.js"></script>
+    <main class="game">
+      <header class="game-header">
+        <h1>Rock Paper Scissors</h1>
+        <p>First player to 5 points wins!</p>
+      </header>
+
+      <section class="scoreboard">
+        <div class="score-card">
+          <h2>You</h2>
+          <p id="player-score">0</p>
+        </div>
+
+        <div class="score-card">
+          <h2>Computer</h2>
+          <p id="computer-score">0</p>
+        </div>
+      </section>
+
+      <section class="choices">
+        <button class="choice-btn" data-choice="rock">🪨 Rock</button>
+
+        <button class="choice-btn" data-choice="paper">📄 Paper</button>
+
+        <button class="choice-btn" data-choice="scissors">✂️ Scissors</button>
+      </section>
+
+      <section class="battle-info">
+        <p id="round-info">Choose your weapon!</p>
+      </section>
+
+      <section class="results">
+        <p id="result-text">Waiting for first round...</p>
+      </section>
+
+      <button id="reset-btn" hidden>Play Again</button>
+    </main>
+
+    <script src="script.js" defer></script>
   </body>
 </html>

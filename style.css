@@ -1,0 +1,103 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  font-family: Inter, sans-serif;
+
+  background: #111827;
+  color: white;
+}
+
+.game {
+  width: min(700px, 90%);
+  text-align: center;
+}
+
+.game-header {
+  margin-bottom: 2rem;
+}
+
+.game-header h1 {
+  font-size: 3rem;
+  margin-bottom: 0.5rem;
+}
+
+.scoreboard {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+
+  margin-bottom: 2rem;
+}
+
+.score-card {
+  background: #1f2937;
+
+  padding: 1rem 2rem;
+  border-radius: 12px;
+
+  min-width: 150px;
+}
+
+.score-card p {
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+.choices {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+
+  margin-bottom: 2rem;
+}
+
+.choice-btn {
+  border: none;
+  border-radius: 12px;
+
+  padding: 1rem 1.5rem;
+
+  font-size: 1.1rem;
+  cursor: pointer;
+
+  transition: 0.2s;
+}
+
+.choice-btn:hover {
+  transform: translateY(-4px);
+}
+
+.battle-info,
+.results {
+  margin-bottom: 1rem;
+}
+
+#round-info {
+  font-size: 1.2rem;
+}
+
+#result-text {
+  font-size: 1.4rem;
+  font-weight: bold;
+}
+
+#reset-btn {
+  margin-top: 1rem;
+
+  padding: 1rem 2rem;
+
+  border: none;
+  border-radius: 10px;
+
+  cursor: pointer;
+}

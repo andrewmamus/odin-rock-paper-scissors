@@ -1,58 +1,159 @@
-// console.log("Hello World!");
-
-// function to get the compter choice
-function getComputerChoice() {
-  let computerChoice = Math.floor(Math.random() * 3);
-  if (computerChoice === 0) {
-    return "rock";
-  } else if (computerChoice === 1) {
-    return "paper";
-  } else {
-    return "scissors";
-  }
-}
-
-// console.log(getComputerChoice());
-
-// function to get human choice
-function getHumanChoice() {
-  return prompt("rock, paper, scissors? ");
-}
-
-// console.log(getHumanChoice());
+// =========================
+// GAME STATE
+// =========================
 
 let humanScore = 0;
 let computerScore = 0;
+let gameOver = false;
 
-function playRound(humanChoice, computerChoice) {
-  humanChoice = humanChoice.toLowerCase();
+// =========================
+// DOM ELEMENTS
+// =========================
+
+const buttons = document.querySelectorAll(".choice-btn");
+
+const playerScoreEl = document.querySelector("#player-score");
+const computerScoreEl = document.querySelector("#computer-score");
+
+const roundInfoEl = document.querySelector("#round-info");
+const resultTextEl = document.querySelector("#result-text");
+
+const resetBtn = document.querySelector("#reset-btn");
+
+// =========================
+// COMPUTER CHOICE
+// =========================
+
+function getComputerChoice() {
+  const randomNumber = Math.floor(Math.random() * 3);
+
+  if (randomNumber === 0) {
+    return "rock";
+  }
+
+  if (randomNumber === 1) {
+    return "paper";
+  }
+
+  return "scissors";
+}
+
+// =========================
+// PLAY ROUND
+// =========================
+
+function playRound(event) {
+  if (gameOver) return;
+
+  const humanChoice = event.currentTarget.dataset.choice;
+  const computerChoice = getComputerChoice();
+
+  roundInfoEl.textContent = `You chose ${humanChoice.toUpperCase()} | Computer chose ${computerChoice.toUpperCase()}`;
+
+  // Tie
   if (humanChoice === computerChoice) {
-    humanScore++;
-    computerScore++;
-    console.log("Its a tie 🪢 each get 1 point");
-  } else if (
+    resultTextEl.textContent = "🤝 It's a tie!";
+  }
+
+  // Human wins
+  else if (
     (humanChoice === "rock" && computerChoice === "scissors") ||
     (humanChoice === "paper" && computerChoice === "rock") ||
     (humanChoice === "scissors" && computerChoice === "paper")
   ) {
-    console.log("You win!, Computer Looose");
     humanScore++;
-  } else {
-    console.log("You loose, Computer wins!");
+
+    resultTextEl.textContent = "🎉 You win this round!";
+  }
+
+  // Computer wins
+  else {
     computerScore++;
+
+    resultTextEl.textContent = "🤖 Computer wins this round!";
+  }
+
+  updateScore();
+  checkWinner();
+}
+
+// =========================
+// UPDATE SCOREBOARD
+// =========================
+
+function updateScore() {
+  playerScoreEl.textContent = humanScore;
+  computerScoreEl.textContent = computerScore;
+}
+
+// =========================
+// CHECK GAME WINNER
+// =========================
+
+function checkWinner() {
+  if (humanScore >= 5) {
+    gameOver = true;
+
+    resultTextEl.textContent = "🏆 Congratulations! You won the game!";
+
+    endGame();
+  }
+
+  if (computerScore >= 5) {
+    gameOver = true;
+
+    resultTextEl.textContent = "💀 Computer wins the game!";
+
+    endGame();
   }
 }
 
-function PlayGame() {
-  let numberOfRounds = 5;
+// =========================
+// END GAME
+// =========================
 
-  while (numberOfRounds > 0) {
-    const humanSelection = getHumanChoice();
-    const computerSelection = getComputerChoice();
-    playRound(humanSelection, computerSelection);
-    console.log(`Player Score ${humanScore}: Computer Score ${computerScore}`);
-    numberOfRounds--;
-  }
+function endGame() {
+  buttons.forEach((button) => {
+    button.disabled = true;
+  });
+
+  resetBtn.hidden = false;
 }
 
-PlayGame();
+// =========================
+// RESET GAME
+// =========================
+
+function resetGame() {
+  humanScore = 0;
+  computerScore = 0;
+  gameOver = false;
+
+  updateScore();
+
+  roundInfoEl.textContent = "Choose your weapon!";
+
+  resultTextEl.textContent = "Waiting for first round...";
+
+  buttons.forEach((button) => {
+    button.disabled = false;
+  });
+
+  resetBtn.hidden = true;
+}
+
+// =========================
+// EVENT LISTENERS
+// =========================
+
+buttons.forEach((button) => {
+  button.addEventListener("click", playRound);
+});
+
+resetBtn.addEventListener("click", resetGame);
+
+// =========================
+// INITIALIZE UI
+// =========================
+
+updateScore();
